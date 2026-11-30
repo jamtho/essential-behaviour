@@ -1,6 +1,6 @@
 # Working on this project
 
-Read [the charter](research/charter.md) and [the current state](research/state.md) before continuing. James welcomes challenges to the framing. Introduce new machinery when a concrete experiment needs it.
+Read [the original charter](research/charter.md), [the current interpretation](README.md) and [the engineering state](research/state.md) before continuing. Preserve the original note as supplied. James welcomes challenges to the framing. Use stock Android as a reference for firmware, board wiring and driver behaviour. Treat application requirements as design decisions. Introduce new machinery when a concrete experiment needs it.
 
 Keep dated observations and their collection conditions in `evidence/`. Keep interpretations and predictions in the experiment notes. Preserve the measurements when a model changes. Identify the software version and hardware variant to which each claim applies.
 

@@ -2,7 +2,7 @@
 
 ## 30 November 2026
 
-The working checkout is the local Windows directory opened for this project, `C:\Users\james\github.com\jamtho\essential-behaviour`. The existing Ubuntu WSL 2 distribution sees the same files at `/mnt/c/Users/james/github.com/jamtho/essential-behaviour`. Keep one copy of the research record. Use the native Linux directory `~/build/essential-behaviour` for build trees and compiler output. Git has no remote.
+The Windows checkout is also available inside the existing Ubuntu WSL 2 distribution under `/mnt/c`. Use the same checkout for the research record and the native Linux directory `~/build/essential-behaviour` for build trees and compiler output. James supplied the GitHub repository for review. [Project remote](https://github.com/jamtho/essential-behaviour)
 
 The host can compile programs under Linux and run Windows USB ADB from either PowerShell or WSL. On connecting the tablet, USB debugging was already authorised. Model and build are now confirmed: Lenovo YB1-X90F, Android 7.1.1, build `YB1-X90F_USR_S110086_1710170829_WW08_EP_ROW`. The boot properties report a locked bootloader and green verified boot state. The kernel exposes an `android_recovery` partition. Its contents and the recovery procedure remain untested. [Host setup](../evidence/2026-11-30-host.md) · [First tablet capture](../evidence/2026-11-30-yb1-x90f.md)
 
@@ -30,7 +30,8 @@ adb -d get-state
 In Ubuntu, from the project checkout, use the Windows executable for the current direct-USB route. This path was verified on this host. USB debugging authorisation happens on the unlocked tablet. If the response is `unauthorized`, accept the matching prompt and retry. If there is no device, check Windows USB enumeration and the cable first. [Android USB debugging](https://developer.android.com/tools/adb#Enabling)
 
 ```sh
-adb_usb=/mnt/c/Users/james/AppData/Local/Microsoft/WinGet/Packages/Google.PlatformTools_Microsoft.Winget.Source_8wekyb3d8bbwe/platform-tools/adb.exe
+local_app_data=$(powershell.exe -NoProfile -Command '$env:LOCALAPPDATA' | tr -d '\r')
+adb_usb="$(wslpath -u "$local_app_data")/Microsoft/WinGet/Packages/Google.PlatformTools_Microsoft.Winget.Source_8wekyb3d8bbwe/platform-tools/adb.exe"
 "$adb_usb" -d get-state
 "$adb_usb" -d shell getprop ro.product.model
 "$adb_usb" -d shell -T sh < tools/tablet-inventory.sh
@@ -44,4 +45,6 @@ WinGet identified usbipd-win 5.3.0. Automatic approval review rejected installin
 
 If approved, suppress automatic restarts at installation, inspect the effective firewall rule and restrict it to the WSL adapter before sharing a device. WSL reported NAT networking. Windows reported `vEthernet (WSL (Hyper-V firewall))`. Verify the live interface and rule after installation. Check the Yoga Book's identity using its appearance on cable insertion and its USB hardware IDs. Use `usbipd bind --busid <verified-id>` from an administrator shell, then `usbipd attach --wsl --busid <verified-id>` while WSL is running. Check `lsusb` and `adb -d get-state` as the normal Ubuntu user. A new ADB authorisation prompt is possible because Linux has its own host key. Detach when done and unbind to remove persistent sharing. Recheck device identity after a reconnect or change of USB mode. [Microsoft WSL USB guide](https://learn.microsoft.com/en-gb/windows/wsl/connect-usb) · [usbipd-win](https://github.com/dorssel/usbipd-win)
 
-James completed the pen trial in Notes and the Halo keyboard trial in Word. In each he reported resuming the same input after reopening without manually reselecting it. Word was in portrait while folded. The next comparison keeps the document and app the same across pen and keyboard trials. [Operator's reports](../evidence/2026-11-30-panel-fold.md) · [Experiment](../experiments/panel.md)
+### Where to resume the hardware work
+
+The pen and keyboard trials established a working baseline. The engineering question is which firmware and driver behaviours a new system would need on this board. On the running X90F we traced the pen to `wacom_i2c` at `0x09` and identified the `gt9xx_ts` client at `0x14`. Both addresses occur in upstream Linux's X90 board description. Start with the pen driver comparison: map reset release, the first successful device query and the first input report to the components available in a candidate kernel. Matching the Android source to the exact shipping build and demonstrating a bootable replacement remain open. [Device capture](../evidence/2026-11-30-panel-bindings.md) · [Driver comparison](../experiments/panel.md)
