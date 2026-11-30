@@ -1,6 +1,6 @@
 # Does the lower panel remember the selected input across a fold?
 
-The original question was how the lower panel switches between the Halo keyboard and pen. There is already a concrete reason to ask about posture. In upstream Linux, the rear Hall switch can suppress both inputs. The driver stores the pen selection separately and uses it again when the posture permits input. The Android and Windows variants enter the shared switching logic through different driver interfaces. This is a reading of upstream code. The stock Android build on our unit still needs to be observed. [Linux v6.12 driver, particularly `yogabook_work` and `yogabook_backside_hall_irq`](https://github.com/torvalds/linux/blob/v6.12/drivers/platform/x86/lenovo-yogabook.c)
+The original question was how the lower panel switches between the Halo keyboard and pen. There is already a concrete reason to ask about posture. In upstream Linux, the rear Hall switch can suppress both inputs. The driver stores the pen selection separately and uses it again when the posture permits input. The Android and Windows variants enter the shared switching logic through different driver interfaces. This gives us a prediction to compare with stock Android. [Linux v6.12 driver, particularly `yogabook_work` and `yogabook_backside_hall_irq`](https://github.com/torvalds/linux/blob/v6.12/drivers/platform/x86/lenovo-yogabook.c)
 
 Use stock Android, a blank disposable note and the lower writing surface. Start awake in laptop posture. Confirm that one deliberate pen stroke appears in the note. Fold the panel back through its normal range, then return to laptop posture without touching the mode control. Attempt one fresh stroke. Repeat starting from keyboard mode using a neutral test key in a scratch text field. Record the action order, screen sleep or rotation, panel illumination and the actual stroke or key response. If the folded writing surface is inaccessible, mark its input response unobserved. Record each trial separately.
 
@@ -8,7 +8,9 @@ If pen and keyboard selections each survive the round trip, that supports a reme
 
 ## First observation on this unit
 
-The first inventory on Android 7.1.1 listed both `Flat Keyboard` and `Wacom I2C Digitizer` in a single capture. The initial collection filter excluded virtual devices and missed the keyboard. This changes how we can test the two-mode description: count a deliberate stroke or key reaching the scratch note as the observation of usable input. Registration alone tells us which devices the kernel exposes. The response to folding remains open. [Tablet observations](../evidence/2026-11-30-yb1-x90f.md)
+The first inventory on Android 7.1.1 listed both `Flat Keyboard` and `Wacom I2C Digitizer` in a single capture. The initial collection filter excluded virtual devices and missed the keyboard. Registration tells us which devices the kernel exposes. To observe usable input, we check whether a deliberate stroke or key reaches the app. [Tablet observations](../evidence/2026-11-30-yb1-x90f.md)
+
+James drew a line in Notes on the lower panel before folding and another after reopening. From his perspective, drawing could resume without an extra mode-selection step. Continuous pen availability, restoration on reopening and automatic selection by the app are all consistent with those two observations. The next trial starts with a working Halo keyboard and checks whether a second character reaches the same text field after reopening. Record which app was used because app context could affect selection. [Pen trial](../evidence/2026-11-30-panel-fold.md)
 
 ## Sources for comparison
 
