@@ -10,7 +10,11 @@ If pen and keyboard selections each survive the round trip, that supports a reme
 
 The first inventory on Android 7.1.1 listed both `Flat Keyboard` and `Wacom I2C Digitizer` in a single capture. The initial collection filter excluded virtual devices and missed the keyboard. Registration tells us which devices the kernel exposes. To observe usable input, we check whether a deliberate stroke or key reaches the app. [Tablet observations](../evidence/2026-11-30-yb1-x90f.md)
 
-James drew a line in Notes on the lower panel before folding and another after reopening. From his perspective, drawing could resume without an extra mode-selection step. Continuous pen availability, restoration on reopening and automatic selection by the app are all consistent with those two observations. The next trial starts with a working Halo keyboard and checks whether a second character reaches the same text field after reopening. Record which app was used because app context could affect selection. [Pen trial](../evidence/2026-11-30-panel-fold.md)
+James drew a line in Notes before folding and another after reopening. In Word he selected the Halo keyboard, typed A, folded the device, observed the display in portrait, reopened it and reported typing B without a mode toggle. We take that last report as a successful keystroke. The two trials give us a candidate requirement for a document editor: after a fold and return, the user can continue the same input task without an extra mode-selection action. [Operator's reports](../evidence/2026-11-30-panel-fold.md)
+
+Both a remembered input selection and an app-specific default fit these observations. Neither trial sampled lower-panel input during the fold. Continuous operation and temporary suppression could therefore produce the same result on reopening. The portrait observation concerns the display; the trigger and state of any hinge switch are still unknown.
+
+To test the app-default explanation, use one document in an app that accepts both inputs. First establish that the lower pad can produce a visible stroke and a physical Halo key can insert a character in that document. Do a separate fold trial from each working starting condition. Keep the document open and make no mode selection after reopening. Record any changes to the app's editing tool or focus. Recovery of both inputs in their respective trials would distinguish the result from a fixed default for that app while leaving open which component remembers or reconstructs the selection.
 
 ## Sources for comparison
 
