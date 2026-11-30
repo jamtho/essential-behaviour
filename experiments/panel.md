@@ -6,6 +6,10 @@ Use stock Android, a blank disposable note and the lower writing surface. Start 
 
 If pen and keyboard selections each survive the round trip, that supports a remembered selection on this build. If both return to keyboard mode, a reset on reopening is a better candidate. A lit pen icon with a missing stroke would give us a different question about readiness. Seeing the first stroke arrive gives no measurement of the minimum switching latency. Start with those observable distinctions before choosing a notation.
 
+## First observation on this unit
+
+The first inventory on Android 7.1.1 listed both `Flat Keyboard` and `Wacom I2C Digitizer` in a single capture. The initial collection filter excluded virtual devices and missed the keyboard. This changes how we can test the two-mode description: count a deliberate stroke or key reaching the scratch note as the observation of usable input. Registration alone tells us which devices the kernel exposes. The response to folding remains open. [Tablet observations](../evidence/2026-11-30-yb1-x90f.md)
+
 ## Sources for comparison
 
 - Lenovo lists Android source for YB1-X90F/L under DS118515. Compare the build identifier from the tablet before treating an archive as corresponding source. Archive contents and per-file licences still need inspection. [Lenovo download record](https://pcsupport.lenovo.com/sg/en/products/Tablets/Yoga-Series/YOGA-Book/downloads/DS118515)

@@ -4,7 +4,7 @@
 
 The working checkout is the local Windows directory opened for this project, `C:\Users\james\github.com\jamtho\essential-behaviour`. The existing Ubuntu WSL 2 distribution sees the same files at `/mnt/c/Users/james/github.com/jamtho/essential-behaviour`. Keep one copy of the research record. Use the native Linux directory `~/build/essential-behaviour` for build trees and compiler output. Git has no remote.
 
-The host can now compile programs under Linux and run Windows USB ADB from either PowerShell or WSL. The next physical step is to connect and unlock the Yoga Book with a USB data cable, enable USB debugging and accept the authorisation prompt for this computer when it appears. The first inventory and panel trial await the tablet. [Measured host state](../evidence/2026-11-30-host.md)
+The host can compile programs under Linux and run Windows USB ADB from either PowerShell or WSL. On connecting the tablet, USB debugging was already authorised. Model and build are now confirmed: Lenovo YB1-X90F, Android 7.1.1, build `YB1-X90F_USR_S110086_1710170829_WW08_EP_ROW`. The boot properties report a locked bootloader and green verified boot state. The kernel exposes an `android_recovery` partition. Its contents and the recovery procedure remain untested. The next physical observation is the lower-panel fold trial. [Host setup](../evidence/2026-11-30-host.md) · [First tablet capture](../evidence/2026-11-30-yb1-x90f.md)
 
 ### Reproduce the host setup
 
@@ -36,7 +36,7 @@ adb_usb=/mnt/c/Users/james/AppData/Local/Microsoft/WinGet/Packages/Google.Platfo
 "$adb_usb" -d shell -T sh < tools/tablet-inventory.sh
 ```
 
-The script accepts the expected X90F/L model strings and uses stock shell utilities over a single USB session. If the model string differs, compare the physical label before expanding the match. Record successful output under `evidence/` with the date, transport and starting posture. An empty property or an inaccessible path leaves the corresponding fact unresolved. A recovery partition label alone gives no assurance of successful recovery. The script's syntax and wrong-model exit were checked locally. Running it on this Android build is still pending.
+The script accepts the expected X90F/L model strings and uses stock shell utilities over a single USB session. If the model string differs, compare the physical label before expanding the match. Record successful output under `evidence/` with the date, transport and starting posture when known. An empty property or an inaccessible path leaves the corresponding fact unresolved. The script ran successfully on the X90F. Its first pass skipped the virtual Halo keyboard and found no by-name links under the paths queried. The updated capture includes the known internal virtual inputs and reads the eMMC partition labels through sysfs.
 
 ### Native WSL USB passthrough
 

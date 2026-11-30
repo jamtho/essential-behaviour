@@ -17,6 +17,7 @@ printf 'kernel_release='
 uname -r
 printf 'kernel_machine='
 uname -m
+grep -m 1 '^model name' /proc/cpuinfo
 
 for field in bios_vendor bios_version bios_date; do
     path=/sys/class/dmi/id/$field
@@ -30,7 +31,13 @@ echo '[internal input device names]'
 for entry in /sys/class/input/event*; do
     [ -r "$entry/device/name" ] || continue
     case "$(readlink -f "$entry")" in
-        */virtual/*|*/bluetooth/*|*/usb[0-9]*/*) continue ;;
+        */bluetooth/*|*/usb[0-9]*/*) continue ;;
+        */virtual/*)
+            # Stock Android exposes the Halo keyboard and smartpad as virtual inputs.
+            case "$(cat "$entry/device/name")" in
+                'Flat Keyboard'|lenovo-smartpad_ts|lenovo-smartpad_wake|lenovo-smartpad_touch) ;;
+                *) continue ;;
+            esac ;;
     esac
     printf '%s ' "${entry##*/}"
     cat "$entry/device/name"
@@ -38,6 +45,11 @@ done
 
 echo '[partition sizes in 1024-byte blocks]'
 cat /proc/partitions
+echo '[kernel eMMC partition names and labels]'
+for info in /sys/block/mmcblk0/mmcblk0p*/uevent; do
+    [ -r "$info" ] || continue
+    grep -E '^(DEVNAME|PARTNAME)=' "$info"
+done
 echo '[partition labels exposed to the shell]'
 for directory in /dev/block/by-name /dev/block/platform/*/by-name; do
     [ -d "$directory" ] && [ -x "$directory" ] || continue
