@@ -6,4 +6,6 @@ Keep dated observations and their collection conditions in `evidence/`. Keep int
 
 Prefer the existing Ubuntu WSL 2 distribution. Keep builds on its Linux filesystem. Use USB debugging only with the identified Yoga Book. Collect hardware metadata selectively and keep authentication keys, device serials and personal content out of Git.
 
-Work locally. Get James's explicit approval before publishing, rebooting the host, unlocking or rooting the tablet, flashing images, altering partitions, erasing data, running untrusted binaries on the tablet, or doing anything that could damage it or impair recovery. Checkpoint before a host reboot. A change of USB mode calls for fresh identification of the device.
+James has asked for useful project documentation and research findings to be pushed to `jamtho/essential-behaviour` for periodic review. Check the outgoing changes for private information and for any implementation files or binaries that would be published with them. Other publication requires James's explicit approval.
+
+Get James's explicit approval before rebooting the host, unlocking or rooting the tablet, flashing images, altering partitions, erasing data, running untrusted binaries on the tablet, or doing anything that could damage it or impair recovery. Checkpoint before a host reboot. A change of USB mode calls for fresh identification of the device.

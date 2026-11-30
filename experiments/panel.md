@@ -24,7 +24,7 @@ For a replacement, the useful question is what makes the first transaction succe
 
 The Linux v6.12 switch driver has a platform path for the Android X90 and a WMI path for the Windows X91. It coordinates already-bound keyboard and pen devices. UKL's published kernel submodule points to a Linux 6.3.0 tree containing an earlier Yoga Book WMI driver. Its name alone gives us no evidence that the X90 platform path is available there. [Linux v6.12 switch driver](https://github.com/torvalds/linux/blob/v6.12/drivers/platform/x86/lenovo-yogabook.c) · [Pinned UKL kernel](https://github.com/unikernelLinux/linux/tree/93f08d2f22baaf4d7c6f4c8fd3005c6d0c2271c2) · [Earlier WMI driver](https://github.com/unikernelLinux/linux/blob/93f08d2f22baaf4d7c6f4c8fd3005c6d0c2271c2/drivers/platform/x86/lenovo-yogabook-wmi.c)
 
-The next engineering step is to trace pen bring-up through to the first input report in the source, then check which board registration, GPIO, I²C-HID and HID components the candidate kernel already provides. That comparison can distinguish a configuration change, a board-support backport and genuinely missing driver work before we choose an architecture.
+The subsequent investigation traced the Android mirror's query and IRQ-to-evdev paths, matched three physical I²C clients to upstream board data, resolved the Ubuntu module aliases and built a RAM-only EFI probe. The equivalent UKL source comparison identified the missing X90 board registration and platform switch path. A real pen contact under a replacement kernel is the next driver acceptance test once boot access is established. [Hardware and VM evidence](../evidence/2026-11-30-os-bringup.md) · [OS routes and estimates](../research/os-routes.md)
 
 ## Sources for comparison
 
