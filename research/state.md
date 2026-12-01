@@ -2,6 +2,10 @@
 
 ## 1 December 2026
 
+Three I²C clients on the running X90F match Lenovo's explicit kernel registration code and upstream Linux's board wiring. The firmware's enabled Atmel touchscreen entry leads to a PnP node while Android actually drives a HiDeep controller at a different address. We also checked which USB drivers the verified Lubuntu ISO can use before mounting its live filesystem and exercised the RAM probe's three-minute power-off path in a VM. [Board, USB handoff and failure rehearsal](../evidence/2026-12-01-x90f-board-and-live-usb.md)
+
+Intel's archived driver matches the measured fastboot USB identity and Google's discovery interface. Windows rejected the package when importing it into the Driver Store under enforced Code Integrity. The attended physical menu remains the demonstrated way back to Android. [Driver validation and Windows result](../evidence/2026-12-01-windows-fastboot-driver.md)
+
 The verified Lubuntu image booted with Microsoft's keys in OVMF. It was refused in the same VM with the key payloads from the archived X90F S100043 firmware. Debian was also refused. The Lenovo loader started and reported unsupported boot hardware in the VM. Android on the physical S110086 unit cannot tell us its current EFI allow-list through the authorised shell. The tablet stayed in Android. The experiment and per-case logs are in `~/build/essential-behaviour/factory-menu-study/`. [Firmware evidence and controls](../evidence/2026-12-01-firmware-trust-and-pen.md)
 
 James reported no match for the Wi-Fi X90F in Lenovo Software Fix 7.7.3.12. Three independent-mirror links for the exact S110086 release returned HTTP 403. The older S100043 boot image falls 38,912 bytes short of what the current stock recovery patch needs. The older partition specification correctly predicts all 14 sizes but its two bootloader locations are exchanged on this unit. An authenticated recovery package remains outstanding. [Recovery lookup, patch and physical partition comparison](../evidence/2026-12-01-x90f-recovery-compatibility.md)
