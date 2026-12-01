@@ -2,6 +2,8 @@
 
 ## 1 December 2026
 
+The running tablet identifies an AUO panel, a native 1200 × 1920 DSI mode and a compositor period of about 60 Hz. Six default timings in the older firmware archive match those active dimensions. In a diskless EFI VM, the original Lubuntu kernel displayed a console marker before the live filesystem mounted. The physical firmware-to-Linux display handoff remains open. [Panel identification, timings and early Linux console](../evidence/2026-12-01-x90f-display.md)
+
 Three I²C clients on the running X90F match Lenovo's explicit kernel registration code and upstream Linux's board wiring. The firmware's enabled Atmel touchscreen entry leads to a PnP node while Android actually drives a HiDeep controller at a different address. We also checked which USB drivers the verified Lubuntu ISO can use before mounting its live filesystem and exercised the RAM probe's three-minute power-off path in a VM. [Board, USB handoff and failure rehearsal](../evidence/2026-12-01-x90f-board-and-live-usb.md)
 
 Intel's archived driver matches the measured fastboot USB identity and Google's discovery interface. Windows rejected the package when importing it into the Driver Store under enforced Code Integrity. The attended physical menu remains the demonstrated way back to Android. [Driver validation and Windows result](../evidence/2026-12-01-windows-fastboot-driver.md)
