@@ -1,6 +1,6 @@
 # Would the X90F firmware start the Linux USB stick?
 
-**A VM using the Secure Boot keys from an archived X90F firmware capsule refused the unmodified Lubuntu and Debian sticks. It started Lenovo's own EFI loader.** The tablet runs a different Android build. Its current EFI trust database is still unknown. This makes the exact-model recovery lookup and an attended visit to the Android bootloader menu the next practical steps.
+**A VM using the Secure Boot keys from an archived X90F firmware capsule refused the unmodified Lubuntu and Debian sticks. It started Lenovo's own EFI loader.** The tablet runs a different Android build. Its current EFI trust database is still unknown. During a subsequent attended visit its loader reported Secure Boot enabled, and the stock Android system returned over USB. [Physical bootloader visit](2026-12-01-x90f-recovery-compatibility.md#observed-on-the-physical-x90f-during-the-attended-visit)
 
 ## Firmware evidence
 
@@ -8,7 +8,7 @@ The comparison capsule came from the archived Wi-Fi S100043 BP factory package. 
 
 The capsule's active firmware-variable records include the platform key (`PK`), key-exchange database (`KEK`), allowed and revoked signature databases (`db` and `dbx`), and `SecureBootEnable` set to 1. The 2,111-byte allow-list contains two X.509 certificates, one with subject `CN=DB` and one for the Equifax Secure Certificate Authority. It contains no image hashes or Microsoft UEFI CA certificates. The older Lenovo loader carries a `CN=DB` signature. The Lubuntu loader carries a Microsoft UEFI CA 2011 signature chain. Debian's loader also carries a 2023 chain.
 
-On the physical unit, the ordinary Android shell could not read the EFI allow-list or revocation list. The legacy EFI variable interface exposed entries for `SecureBoot` and `SetupMode`, but their data was unreadable. The Android boot properties report a locked bootloader and green verified boot. The firmware's current EFI enforcement state and signing authorities remain unknown.
+On the physical unit, the ordinary Android shell could not read the EFI allow-list or revocation list. The legacy EFI variable interface exposed entries for `SecureBoot` and `SetupMode`, but their data was unreadable. The Android boot properties report a locked bootloader and green verified boot. The bootloader screen later reported Secure Boot enabled. Its signing authorities remain unknown.
 
 ## USB boot controls
 
