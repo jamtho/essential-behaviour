@@ -6,6 +6,8 @@
 
 The file `lubuntu-24.04.5-desktop-amd64.iso` was 4,064,491,520 bytes. Its SHA-256 was `303a769f681014c801844e33d7918842878067eb644e3c418d699db25f4b4bc6`. We verified the detached signature on `SHA256SUMS` with the Ubuntu CD image key, fingerprint `843938DF228D22F7B3742BC0D94AA3F0EFE21092`, before comparing the image digest. A verified copy is staged in `~/build/essential-behaviour/lubuntu-live/` in Ubuntu on the workstation. [Official release directory](https://cdimage.ubuntu.com/lubuntu/releases/24.04/release/) · [Ubuntu image verification](https://documentation.ubuntu.com/security/software-integrity/image-verification/)
 
+On 1 December we repeated the boot with Secure Boot keys from an archived X90F capsule. The VM refused this same image. Whether the tablet's current policy accepts it remains open. [Firmware comparison](2026-12-01-firmware-trust-and-pen.md#usb-boot-controls)
+
 The QEMU guest had 4 GiB of RAM, an emulated xHCI controller, read-only USB media, no internal disk and no network adapter. OVMF used secure pflash and a private copy of its Microsoft-enrolled variable store. The first GRUB choice was **Try or Install Lubuntu**. That led to a graphical chooser. Selecting **Try Lubuntu** opened the LXQt desktop. The running guest reported:
 
 ```text
