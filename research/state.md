@@ -1,5 +1,9 @@
 # Engineering notebook
 
+## 5 December 2026
+
+The locked X90F answered Ubuntu fastboot over the existing cable. It reported `kernelflinger-04.1C` and acknowledged a normal restart. James saw a local startup credential prompt. Windows subsequently regained authorised ADB on the original S110086 build, with boot complete and temporary USB sharing removed. This gives us a cable exit from the bootloader. The next Linux milestone is to identify an external medium the physical firmware can see and accept. [Physical round trip and USB identities](../evidence/2026-12-05-x90f-fastboot-return.md)
+
 ## 1 December 2026
 
 The running tablet identifies an AUO panel, a native 1200 × 1920 DSI mode and a compositor period of about 60 Hz. Six default timings in the older firmware archive match those active dimensions. In a diskless EFI VM, the original Lubuntu kernel displayed a console marker before the live filesystem mounted. The physical firmware-to-Linux display handoff remains open. [Panel identification, timings and early Linux console](../evidence/2026-12-01-x90f-display.md)
