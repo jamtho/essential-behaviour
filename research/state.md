@@ -2,6 +2,8 @@
 
 ## 5 December 2026
 
+James chose an independently useful first application for Linux on the X90F. He wants to use a browser for agent work and Tailscale for private network access. The stock Lubuntu Firefox rendered a page and ran JavaScript in a disconnected VM with 4 GiB of RAM. In a persistent virtual USB trial, Firefox read back browser data after reboot and Tailscale started without reinstallation. The live-media shutdown helper caused concern when we observed ext4 write errors. Skipping that helper in the guest eliminated the observed errors on both shutdowns. James offered a spare card believed to be 256 GB. Lenovo's published limit is 128 GB, so record the capacity the tablet actually reports when the card is inserted. [Terminal trial and hardware checks](../evidence/2026-12-05-agent-terminal.md)
+
 The locked X90F answered Ubuntu fastboot over the existing cable. It reported `kernelflinger-04.1C` and acknowledged a normal restart. James saw a local startup credential prompt. Windows subsequently regained authorised ADB on the original S110086 build, with boot complete and temporary USB sharing removed. This gives us a cable exit from the bootloader. The next Linux milestone is to identify an external medium the physical firmware can see and accept. [Physical round trip and USB identities](../evidence/2026-12-05-x90f-fastboot-return.md)
 
 ## 1 December 2026
